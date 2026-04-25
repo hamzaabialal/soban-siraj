@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abdullah Shafiq — Portfolio
 
-## Getting Started
+Editorial, premium-feel portfolio for an AI Automation Engineer — Next.js 16, React 19, Tailwind v4, Framer Motion, Lucide.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000 (or 3001 if 3000 is busy).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Deploy to Vercel
 
-To learn more about Next.js, take a look at the following resources:
+The project ships with a `vercel.json` and is plain Next.js — Vercel auto-detects everything.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Option A — one-shot CLI deploy (no Git required)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm install -g vercel
+cd portfolio
+vercel            # first time: pick scope, link to a new project, accept defaults
+vercel --prod     # promote to production and get the public URL
+```
 
-## Deploy on Vercel
+The first command gives you a *preview* URL; `--prod` gives you the permanent
+`https://<project>.vercel.app` URL — that's the one to paste into Upwork
+proposals.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Option B — GitHub + Vercel dashboard
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this `portfolio/` folder to a new GitHub repo.
+2. Go to https://vercel.com/new, import the repo.
+3. Framework preset: **Next.js** (auto-detected). Build & install commands left as default.
+4. Click **Deploy**. Done.
+
+### Custom domain (optional)
+
+Vercel dashboard → Project → Settings → Domains → Add. Point your DNS as Vercel instructs.
+
+## Where to edit
+
+All copy lives in **one** place: [`src/data/profile.ts`](src/data/profile.ts).
+Update the projects, services, insights, education, etc. there and every section reflows automatically.
+
+To swap the displayed name back, change `displayName`, `firstName`, `lastName` at the top of that file.
+
+## Project layout
+
+```
+src/
+  app/
+    layout.tsx       # fonts (Fraunces + Inter + JetBrains Mono), nav, custom cursor
+    page.tsx         # composes all sections in order
+    globals.css      # editorial palette, paper texture, marker / scratch helpers
+  components/
+    CustomCursor.tsx # mix-blend dot + magnetic ring
+    Nav.tsx          # fixed nav with scroll-aware backdrop
+    Reveal.tsx       # in-view fade/slide + word-by-word RevealText
+    Counter.tsx      # spring-driven animated number
+    Magnetic.tsx     # cursor-magnet wrapper for buttons
+    Marquee.tsx      # infinite horizontal marquee with edge fade
+    ScrollProgress.tsx
+  sections/
+    Hero.tsx
+    ToolsMarquee.tsx
+    About.tsx
+    Stats.tsx
+    Services.tsx
+    Skills.tsx
+    Projects.tsx     # accordion of all 11 completed jobs with reviews
+    InProgress.tsx   # 3 active contracts
+    Testimonials.tsx # client review carousel
+    Education.tsx
+    Contact.tsx
+    Footer.tsx
+  data/profile.ts    # all content
+```
+
+## Design notes
+
+- **Palette**: warm ivory paper (`#F5EFE6`), deep aubergine ink, terracotta clay, sage, ochre.
+- **Type**: Fraunces (variable serif, expressive italics) for display, Inter for body, JetBrains Mono for labels and tabular numbers.
+- **Texture**: subtle SVG noise + soft radial color washes so the page never reads as flat / templated.
+- **Motion**: easing tuned to `[0.22, 1, 0.36, 1]` throughout, springs on cursor + counters, masked word reveals, magnetic CTAs.
+- **Accessibility**: respects `prefers-reduced-motion`, semantic landmarks, proper heading hierarchy, hover-only effects degrade on touch.
